@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 
 #include <stdint.h>      /* uint8_t */
 #include "menu.h"        /* threshold_t */
@@ -22,9 +22,5 @@ void app_start(void);
 
 extern uint8_t key_num;
 extern threshold_t g_td;
-<<<<<<< HEAD
-extern uint8_t menu;
-=======
 extern uint8_t menu;       // 页面编号 1：数据显示页
 extern uint8_t option_num; // 页面编号 1：默认在第一行
->>>>>>> 2ef3123 (feat: 旧工程菜单/按键/阈值/风扇逻辑完善，新工程补 TIM2 与按键配置)

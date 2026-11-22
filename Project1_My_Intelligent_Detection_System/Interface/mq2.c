@@ -22,7 +22,7 @@ void Mq2_Start(void)
         mq2_ppm -= MQ2_BASIC;
         if(mq2_ppm < 0)
             mq2_ppm = 0;
-        if(mq2_ppm > 10000.0f)
-            mq2_ppm = 10000.0f;
+        if(mq2_ppm >= 10000.0f)
+            mq2_ppm = 9999.0f;
     }
 }

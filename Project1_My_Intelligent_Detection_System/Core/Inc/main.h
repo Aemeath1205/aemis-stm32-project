@@ -57,6 +57,12 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define AIN1_Pin GPIO_PIN_13
+#define AIN1_GPIO_Port GPIOC
+#define AIN2_Pin GPIO_PIN_8
+#define AIN2_GPIO_Port GPIOB
+#define STBY_Pin GPIO_PIN_0
+#define STBY_GPIO_Port GPIOB
 #define SYS_SW1_Pin GPIO_PIN_10
 #define SYS_SW1_GPIO_Port GPIOG
 #define SYS_SW2_Pin GPIO_PIN_6

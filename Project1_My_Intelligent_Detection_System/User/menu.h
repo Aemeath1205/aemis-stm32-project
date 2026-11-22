@@ -12,7 +12,11 @@ typedef struct
 } threshold_t;
 
 /* ====== 对外接口 ====== */
-void Menu_DataDisplay(void);
-void Menu_ThresholdDisplay(uint8_t num);
-void Menu_WifiDisplay(uint8_t num);
-void Menu_WifiConnectDisplay(uint8_t num);
+void Menu_1_Display_Data(void);//default
+
+void Menu_2_Display_Threshold(uint8_t num);
+void Menu_3_Display_Wifi(uint8_t num);         //num 选中的行数（反色处理）
+
+void Menu_4_Display_Wifi_Connect(uint8_t num); //num 进度
+
+// extern uint8_t now_menu;

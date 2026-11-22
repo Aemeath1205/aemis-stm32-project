@@ -76,7 +76,7 @@ static void app_warning_alert(void)
     {
         if(fan_is_running == 0)
         {
-            tb6612_start(tb6612_get_duty(g_td.fan_threshold));
+            tb6612_start(tb6612_get_duty(tb6612_get_duty(g_td.fan_threshold)));
             fan_is_running = 1;
         }
     }
