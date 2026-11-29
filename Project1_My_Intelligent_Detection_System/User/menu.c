@@ -113,5 +113,5 @@ void Menu_4_Display_Wifi_Connect(uint8_t num)
     flag = !flag;
 
     Oled_String_To_Char(0, 16, line2_buf, OLED_8X16);
-    Oled_Update_Buffer_To_Oled();
+    Oled_Update_Buffer_To_Oled();       
 }

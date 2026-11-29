@@ -20,7 +20,7 @@ void Oled_Clear_Area(uint8_t x, uint8_t y, uint8_t width, uint8_t height);
 void Oled_Char_To_Bit         (uint8_t x, uint8_t y, char c, uint8_t font_size);
 void Oled_String_To_Char      (uint8_t x, uint8_t y, const char* str, uint8_t font_size);
 void Oled_Num_To_String       (uint8_t x, uint8_t y, uint32_t num, uint8_t font_size);
-void Oled_Fixed_Nums_To_String(uint8_t x, uint8_t y, uint32_t num, uint8_t font_size, uint8_t width);
+void Oled_Fixed_Nums_To_String(uint8_t x, uint8_t y, uint32_t num, uint8_t width, uint8_t font_size);
 
 /*updat buffer to oled*/
 void Oled_Update_Buffer_To_Oled(void);

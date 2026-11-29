@@ -163,7 +163,7 @@ void Oled_Num_To_String(uint8_t x, uint8_t y,
 }
 
 void Oled_Fixed_Nums_To_String(uint8_t x, uint8_t y,
-                               uint32_t num, uint8_t font_size, uint8_t width)
+                               uint32_t num, uint8_t width, uint8_t font_size)
 {
     char buf[16];
     snprintf(buf, sizeof(buf), "%-*d", width, num);

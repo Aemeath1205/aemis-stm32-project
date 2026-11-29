@@ -47,7 +47,7 @@ threshold_t g_td = {
     .mq2_threshold = 5000,
     .fan_threshold = 1};
 
-static void app_warning_alert(void)
+static void app_warning_alert(void) 
 {
     uint8_t temp_alerm = (aht20_data.temperature > g_td.temp_threshold);
     uint8_t smoke_alerm = (mq2_ppm > g_td.mq2_threshold);
