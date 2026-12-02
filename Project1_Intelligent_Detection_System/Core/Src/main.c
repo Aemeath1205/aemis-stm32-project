@@ -97,6 +97,8 @@ int main(void)
   MX_ADC1_Init();
   MX_TIM2_Init();
   MX_TIM4_Init();
+  MX_TIM7_Init();
+  MX_UART4_Init();
   /* USER CODE BEGIN 2 */
   app_init();
   app_start();

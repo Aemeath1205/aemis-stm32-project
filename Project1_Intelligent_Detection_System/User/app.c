@@ -11,11 +11,19 @@
 #include "tb6612.h"
 #include "alert.h"
 
+#include "gizwits_product.h"
+#include "gizwits_protocol.h"
+
 uint8_t key_num = 0;
 uint8_t menu = 1;       // 页面编号 1：数据显示页
 uint8_t option_num = 1; // 页面编号 1：默认在第一行
 uint8_t menu_need_refresh = 1;
 uint8_t threshold_update_flag = 0;      /// 阈值更新标志位
+
+uint32_t wifi_connect_time = 0;
+static uint32_t last_time = 0;
+static uint8_t now_process = 0;
+uint8_t wifi_connect_process = 0;
 
 static void threshold_data_init(void)
 {
@@ -53,25 +61,22 @@ static void app_warning_alert(void)
     uint8_t smoke_alerm = (mq2_ppm > g_td.mq2_threshold);
     uint8_t need_fan = temp_alerm || smoke_alerm;
 
-    static uint8_t smoke_alarm_latched = 0;
-    if(smoke_alerm == 1)
-    {
-        if(smoke_alarm_latched == 0) 
-            alert_buzzer_on();
+    // static uint8_t smoke_alarm_latched = 0;
+    // if(smoke_alerm == 1)
+    // {
+    //     if(smoke_alarm_latched == 0) 
+    //         alert_buzzer_on();
         
-        alert_waterfall_light_on();
-        smoke_alarm_latched = 1;
-    }
-    else
-    {
-        if(smoke_alarm_latched == 1)
-        {
+    //     alert_waterfall_light_on();
+    //     smoke_alarm_latched = 1;
+    // }
+    // else
+    // {
+    //     if(smoke_alarm_latched == 1)
+    //     {
             alert_buzzer_off();
-            alert_waterfall_light_off();
-            smoke_alarm_latched = 0;
-        }
-    }
-
+    //         alert_waterfall_light_off();
+    //         smo                          
     if(need_fan == 1)
     {
         if(fan_is_running == 0)
@@ -269,13 +274,72 @@ static void app_switch_menu(void)
             if(key_num == 3)
             {
                 key_num = 0;
+
+                gizwitsSetMode(option_num - 1);
                 //配网 todo
+
+                if(option_num != 1)
+                {
+                    oled_clear();
+                    menu = 4;
+                    menu_need_refresh = 1;
+                    wifi_connect_time = HAL_GetTick();
+                }
             }
             
             
             break;
         ////////////////////////////////////////////
         case 4://wifi连接页
+            {
+                uint32_t now = HAL_GetTick();
+                if(now - wifi_connect_time >= 60 * 5000)
+                {
+                    // LOG_DEBUG("TIMEOUT now=%lu start=%lu opt=%d",
+                    //           (unsigned long)now,
+                    //           (unsigned long)wifi_connect_time,
+                    //           (int)option_num);
+                    wifi_connect_process = 0;
+                    now_process = 0;
+
+                    oled_clear();
+                    oled_show_string(0, 16, "Connect Timeout", OLED_8X16);
+                    oled_update_screen();
+                    alert_buzzer_on();
+                    HAL_Delay(3000);
+                    alert_buzzer_off();
+                    
+                    oled_clear();
+                    oled_update_screen();
+                    menu = 1;
+                }
+
+                if(now - last_time >= 120)
+                {
+                    last_time = now;
+                    if(now_process < wifi_connect_process) now_process++;
+                    menu_wifi_connect_display(now_process);
+                }
+
+                if(now_process == 99)
+                {
+                    menu = 1;
+                    option_num = 1;
+                    now_process = 0;
+                    wifi_connect_process = 0;
+                }
+
+                if(key_num == 2)
+                {
+                    oled_clear();
+                    gizwitsSetMode(0);
+                    key_num = 0;
+                    now_process = 0;
+                    wifi_connect_process = 0;
+                    menu = 1;
+                    option_num = 1;
+                }
+            }
             break;
         ///////////////////////////////////////////
         default:
@@ -302,6 +366,11 @@ void app_init(void)
     oled_init();
     threshold_data_init();
     tb6612_init();
+
+    timerInit();
+    uartInit();
+    userInit();
+    gizwitsInit(); 
 }
 
 void app_start(void)
@@ -313,6 +382,9 @@ void app_start(void)
         app_switch_menu();
 
         app_warning_alert();
+
+        gizwitsHandle(&currentDataPoint);
+
 
         HAL_Delay(10);      
      

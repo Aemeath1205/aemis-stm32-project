@@ -33,6 +33,7 @@ static void menu_oled_show_progress_bar(uint8_t progress)
     uint8_t ch = flag ? '-' : '|';
     flag = !flag;
     bar[15] = ch;
+    oled_show_string(0, 16, bar, OLED_8X16);
 }
 
 //数据显示页

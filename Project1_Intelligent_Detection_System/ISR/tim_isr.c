@@ -1,5 +1,6 @@
 ﻿#include "tim.h"
 #include "key.h"
+#include "gizwits_product.h"
 
 extern uint8_t key_num;
 // extern threshold_t g_td;
@@ -24,5 +25,8 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
             menu = 3;
         }
     }
-    //...
+    if(htim == &htim7)
+    {
+        gizTimerMs();
+    }
 }

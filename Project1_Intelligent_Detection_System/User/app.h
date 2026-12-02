@@ -15,7 +15,7 @@
 void app_init(void);
 
 /**
- * @brief 负责整个应用的启动逻辑
+ * @brief 负责整个应用的启动逻辑 
  * 
  */
 void app_start(void);
